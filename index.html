@@ -44,7 +44,7 @@ h1,h2,h3,h4,p{margin:0}
 .section-head{text-align:center;max-width:660px;margin:0 auto 46px}
 .section-head h2{font-size:clamp(28px,4.6vw,42px);font-weight:800;line-height:1.25;margin:14px 0 10px;letter-spacing:-.4px}
 .section-head p{color:var(--muted);font-size:16.5px}
-.note{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:7px 14px;border-radius:999px;background:rgba(200,161,90,.12);border:1px solid rgba(200,161,90,.35);color:#8a6a2a;font-size:13px;font-weight:500}
+.note{display:inline-block;margin-top:14px;padding:9px 20px;border-radius:14px;background:rgba(200,161,90,.12);border:1px solid rgba(200,161,90,.35);color:#8a6a2a;font-size:13px;font-weight:500;line-height:1.5;text-align:center;max-width:100%}
 
 /* ---------- header ---------- */
 .hdr{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .45s,box-shadow .45s,padding .45s;padding:16px 0}
@@ -259,7 +259,7 @@ h1,h2,h3,h4,p{margin:0}
 .ft-bot b{color:var(--gold2);font-weight:600}
 
 /* fab */
-.fab{position:fixed;bottom:18px;left:18px;z-index:70;display:none;align-items:center;gap:9px;padding:13px 20px;border-radius:999px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a06;font-weight:800;box-shadow:0 12px 30px rgba(200,161,90,.45);font-size:14.5px}
+.fab{position:fixed;bottom:12px;left:12px;right:12px;z-index:70;display:none;align-items:center;justify-content:center;gap:9px;padding:15px 20px;border-radius:16px;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#241a06;font-weight:800;box-shadow:0 12px 30px rgba(200,161,90,.45);font-size:14.5px}
 .fab svg{width:16px;height:16px;fill:#241a06}
 
 /* reveal */
@@ -294,6 +294,7 @@ h1,h2,h3,h4,p{margin:0}
   .gal .h2{grid-row:span 1}
   .fac-grid{grid-template-columns:1fr}
   .fab.show{display:flex}
+  body{padding-bottom:92px}
   .ft-grid{grid-template-columns:1fr}
   .map,.map iframe{min-height:300px}
   .lb .pv{right:10px}.lb .nx{left:10px}
@@ -634,7 +635,7 @@ function renderRooms(){
 function dateNote(){
   var n = nightsBetween(S.ci,S.co);
   var el = $('#dateNote');
-  if(n) el.innerHTML = '<span style="white-space:nowrap">'+fmtD(S.ci)+' — '+fmtD(S.co)+' · '+n+' '+(n===1?'ليلة':'ليالٍ')+'</span> · أسعار تجريبية للعرض';
+  if(n) el.innerHTML = '<span style="display:block">'+fmtD(S.ci)+' — '+fmtD(S.co)+' · '+n+' '+(n===1?'ليلة':'ليالٍ')+'</span><span style="display:block;font-size:12px;opacity:.85">أسعار تجريبية للعرض</span>';
   else el.textContent = 'أسعار تجريبية للعرض';
 }
 
