@@ -9,7 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="فندق بيست دريمز الدقى">
 <meta property="og:title" content="فندق بيست دريمز الدقى · حجز أونلاين">
-<meta property="og:description" content="12 شارع الدقى · الجيزة — احجز أوضتك في 3 خطوات، والحجز يوصل للفندق على طول.">
+<meta property="og:description" content="12 شارع الدقى · الجيزة — احجز أوضتك في 3 خطوات، والحجز بيوصل على إيميل الفندق فورًا.">
 <meta property="og:url" content="https://kareeem01000.github.io/best-dreams-hotel/">
 <meta property="og:image" content="https://kareeem01000.github.io/best-dreams-hotel/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -354,7 +354,7 @@ h1,h2,h3,h4,p{margin:0}
         <div class="fld"><label><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/></svg> عدد الأفراد</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
         <div class="fld"><label><svg viewBox="0 0 24 24"><path d="M3 5v14h18V5H3zm2 2h14v10H5V7zm2 2v2h4V9H7z"/></svg> عدد الأوض</label><select id="roomsn"><option selected>1</option><option>2</option><option>3</option></select></div>
         <button class="btn btn-gold" id="searchBtn">شوف الأسعار والأوض المتاحة</button>
-        <div class="bkbar-note"><b>أفضل سعر مباشر</b> · تأكيد فوري · الحجز يوصل لإدارة الفندق في نفس اللحظة</div>
+        <div class="bkbar-note"><b>أفضل سعر مباشر</b> · تأكيد فوري · الحجز بيوصل على إيميل الفندق في نفس اللحظة</div>
       </div>
     </div>
   </div>
@@ -721,7 +721,7 @@ function sheetStep1(){
       + '<span class="nm"><b>'+esc(r.name)+'</b><span>لحد '+r.cap+' أفراد · '+esc(r.beds)+'</span></span>'
       + '<span class="pr">'+money(r.base)+'<small>في الليلة</small></span></label>';
   }).join('');
-  return '<div class="sheet-top"><div><h3 id="sheetTitle">احجز أوضتك</h3><p>اختار الأوضة والتواريخ، وباقي البيانات — الحجز يوصل للفندق على طول.</p></div>'
+  return '<div class="sheet-top"><div><h3 id="sheetTitle">احجز أوضتك</h3><p>اختار الأوضة والتواريخ وباقي البيانات — الحجز بيوصل على إيميل الفندق فورًا، وتقدر تبعتله نسخة واتساب بضغطة.</p></div>'
     + '<button class="x" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg></button></div>'
     + '<div class="pick">'+opts+'</div>'
     + '<div class="grid2">'
@@ -738,7 +738,7 @@ function sheetStep1(){
     + '<div class="sum"><span>'+(n? n+' '+(n===1?'ليلة':'ليالٍ')+' · '+S.qty+' '+(S.qty===1?'أوضة':'أوض')+' · '+esc(cur.name) : 'اختار التواريخ')+'</span><b>'+money(total)+'</b></div>'
     + '<div class="err'+(S.err?' on':'')+'" id="f_err">'+esc(S.err)+'</div>'
     + '<button class="btn btn-gold" id="f_go">أكّد الحجز</button>'
-    + '<div class="fine">الأسعار المعروضة تجريبية للعرض. الحجز بيوصل لإدارة الفندق فورًا للتأكيد، والدفع عند الوصول.</div>';
+    + '<div class="fine">الأسعار المعروضة تجريبية للعرض. الحجز بيوصل على إيميل الفندق فورًا، وتقدر تبعتله نسخة على واتساب بضغطة زرار. الدفع عند الوصول.</div>';
 }
 
 function sheetDone(){
@@ -753,10 +753,10 @@ function sheetDone(){
     + 'كود الحجز: '+b.code;
   return '<div class="done"><div class="ok"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></div>'
     + '<h4>تم تسجيل الحجز</h4>'
-    + '<p>الحجز وصل لإدارة الفندق، وهي هتتواصل معاك على '+esc(b.guest_phone)+' لتأكيد الوصول.</p>'
+    + '<p>الحجز وصل على إيميل الفندق فورًا. ابعت نسخة واتساب بضغطة عشان يتأكد أسرع، وهما هيتواصلوا معاك على '+esc(b.guest_phone)+'.</p>'
     + '<div class="code">'+esc(b.code)+'</div>'
     + '<p style="font-size:13.5px;margin-top:10px">'+esc(b.unit_name)+' · '+fmtD(b.start_date)+' → '+fmtD(b.co||b.end_date)+' · '+b.nights+' ليالي · <b style="color:var(--ink)">'+money(b.total)+'</b></p>'
-    + '<div class="row"><a class="btn btn-dark" href="https://wa.me/'+VENUE.wa+'?text='+msg+'" target="_blank" rel="noopener">أرسل التفاصيل واتساب</a>'
+    + '<div class="row"><a class="btn btn-dark" href="https://wa.me/'+VENUE.wa+'?text='+msg+'" target="_blank" rel="noopener">أبعت التفاصيل واتساب</a>'
     + '<button class="btn btn-ghost" style="border-color:rgba(13,20,24,.2);color:var(--ink)" id="again">حجز تاني</button></div>'
     + '<div class="fine">كود الحجز بيستخدم للمتابعة مع الفندق.</div></div>';
 }
