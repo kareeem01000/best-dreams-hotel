@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Fetch page
-        run: curl -fsSL "https://xbwpapatgmssppldfphk.supabase.co/storage/v1/object/public/venue-photos/deploy/index.html" -o index.html
+        run: curl -fsSL "https://xbwpapatgmssppldfphk.supabase.co/storage/v1/object/public/venue-photos/deploy/index.html?run=${{ github.run_id }}" -o index.html
       - name: Commit
         run: |
           git config user.name "dawrak-publish"
