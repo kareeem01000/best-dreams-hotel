@@ -410,7 +410,7 @@ h1,h2,h3,h4,p{margin:0}
         <div class="fld"><label><svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5 0-9 2.5-9 5.5V22h18v-2.5c0-3-4-5.5-9-5.5z"/></svg> عدد الأفراد</label><select id="guests"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></div>
         <div class="fld"><label><svg viewBox="0 0 24 24"><path d="M3 5v14h18V5H3zm2 2h14v10H5V7zm2 2v2h4V9H7z"/></svg> عدد الأوض</label><select id="roomsn"><option selected>1</option><option>2</option><option>3</option></select></div>
         <button class="btn btn-gold" id="searchBtn">شوف الأسعار والأوض المتاحة</button>
-        <div class="bkbar-note"><b>نسخة تجريبية للعرض</b> · أسعار تقديرية · الحجز بيوصل الفندق على الإيميل والواتساب</div>
+        <div class="bkbar-note"><b>نسخة تجريبية للعرض</b> · أسعار تقديرية · <span id="bkNote">الحجز بيتسجل في نظام الحجز</span></div>
       </div>
     </div>
   </div>
@@ -818,7 +818,7 @@ function sheetStep1(){
       + '<span class="nm"><b>'+esc(r.name)+'</b><span>لحد '+r.cap+' أفراد · '+esc(r.beds)+'</span></span>'
       + '<span class="pr">'+money(r.base)+'<small>في الليلة</small></span></label>';
   }).join('');
-  return '<div class="sheet-top"><div><h3 id="sheetTitle">احجز أوضتك</h3><p>اختار الأوضة والتواريخ وباقي البيانات — الحجز بيتسجل في نظام الفندق وبيوصل على إيميل الاستقبال فورًا، وتقدر تبعت نسخة واتساب كمان بضغطة.</p></div>'
+  return '<div class="sheet-top"><div><h3 id="sheetTitle">احجز أوضتك</h3><p>اختار الأوضة والتواريخ وباقي البيانات — ' + (HOTEL_EMAIL ? 'وبيتبعت على إيميل الحجوزات. ' : '. ') + 'وتقدر تبعت نسخة واتساب بنفسك بضغطة.</p></div>'
     + '<button class="x" data-close aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M18.3 5.7L12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7 4.3 4.3l6.3 6.3 6.3-6.3z"/></svg></button></div>'
     + '<div class="pick">'+opts+'</div>'
     + '<div class="grid2">'
@@ -835,7 +835,7 @@ function sheetStep1(){
     + '<div class="sum"><span>'+(n? n+' '+(n===1?'ليلة':'ليالٍ')+' · '+S.qty+' '+(S.qty===1?'أوضة':'أوض')+' · '+esc(cur.name) : 'اختار التواريخ')+'</span><b>'+money(total)+'</b></div>'
     + '<div class="err'+(S.err?' on':'')+'" id="f_err">'+esc(S.err)+'</div>'
     + '<button class="btn btn-gold" id="f_go">أكّد الحجز</button>'
-    + '<div class="fine">الأسعار المعروضة تجريبية للعرض. الحجز بيتسجل في نظام الفندق وبيوصل على إيميل الاستقبال فورًا. تقدر تبعت نسخة على واتساب بضغطة زرار.</div>';
+    + '<div class="fine">الأسعار المعروضة تجريبية للعرض. الحجز بيتسجل في نظام الفندق' + (HOTEL_EMAIL ? ' وبيتبعت على إيميل الحجوزات.' : '.') + ' الزرار تحت بيفتح واتساب برسالة فيها التفاصيل، وانت اللي بتدوس إرسال.</div>';
 }
 
 function sheetDone(){
@@ -849,8 +849,8 @@ function sheetDone(){
     + 'الإجمالي: '+b.total+' ج.م%0A'
     + 'كود الحجز: '+b.code;
   return '<div class="done"><div class="ok"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></div>'
-    + '<h4>تم تسجيل الحجز ووصل للفندق</h4>'
-    + '<p>الحجز اتسجل في نظام الفندق ووصل على إيميل الاستقبال. دوس تحت عشان تبعت نفس التفاصيل على واتساب الفندق كمان.</p>'
+    + '<h4>تم تسجيل الحجز</h4>'
+    + '<p>' + (HOTEL_EMAIL ? 'الحجز اتسجل في نظام الفندق، ونسخة منه بتتبعت على إيميل الحجوزات اللي الفندق محدده.' : 'الحجز اتسجل في نظام الفندق، والفندق بيشوفه في لوحة الإدارة.') + ' دوس تحت عشان تفتح واتساب الفندق برسالة فيها التفاصيل — انت اللي بتدوس إرسال.</p>'
     + '<div class="code">'+esc(b.code)+'</div>'
     + '<p style="font-size:13.5px;margin-top:10px">'+esc(b.unit_name)+' · '+fmtD(b.start_date)+' → '+fmtD(b.co||b.end_date)+' · '+b.nights+' ليالي · <b style="color:var(--ink)">'+money(b.total)+'</b></p>'
     + '<div class="row"><a class="btn btn-dark" href="https://wa.me/'+VENUE.wa+'?text='+msg+'" target="_blank" rel="noopener">ابعت التفاصيل على واتساب الفندق</a>'
@@ -950,7 +950,13 @@ function init(){
 var SB_URL = 'https://xbwpapatgmssppldfphk.supabase.co';
 var SB_KEY = 'sb_publishable_Fb5dqtLzPggosBs_nhQuaQ_n9OiNFxZ';
 var VENUE_ID = 'vn_best_dreams';
-var CFG = null, ADMIN_PASS = null;
+var CFG = null, ADMIN_PASS = null, HOTEL_EMAIL = '';
+
+function refreshMailNote(){
+  var el = document.getElementById('bkNote');
+  if(!el) return;
+  el.textContent = HOTEL_EMAIL ? 'الحجز بيتسجل في نظام الحجز وبيتبعت على إيميل الحجوزات' : 'الحجز بيتسجل في نظام الحجز';
+}
 
 function sbHeaders(extra){
   var h = { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY };
@@ -1001,6 +1007,7 @@ function applyConfig(c){
       a.setAttribute('href', 'https://wa.me/' + VENUE.wa);
     });
   }
+  if(v.email !== undefined){ HOTEL_EMAIL = ('' + v.email).trim(); refreshMailNote(); }
   if(v.kicker){ var k = document.querySelector('.hero-txt .kicker'); if(k) k.textContent = v.kicker; }
   if(v.lead){ var l = document.querySelector('.hero-txt .lead'); if(l) l.textContent = v.lead; }
   if(c.photos){ for(var pk in c.photos){ if(c.photos[pk]) IMG[pk] = c.photos[pk]; } }
@@ -1222,18 +1229,21 @@ function renderHotelPane(){
   var val = function(k, d){ return (v[k] !== undefined && v[k] !== null && v[k] !== '') ? v[k] : d; };
   var leadNow = (document.querySelector('.hero-txt .lead') || {}).textContent || '';
   $('#pane-hotel').innerHTML = '<div class="adm-h">بيانات الفندق</div>'
-    + '<p class="adm-note">الأرقام دي هي اللي بتظهر للضيف، ورقم الواتساب هو اللي نسخة الحجز بتوصل عليه.</p>'
+    + '<p class="adm-note">الأرقام دي هي اللي بتظهر للضيف. إيميل الحجوزات هو اللي كل حجز جديد بيتبعت عليه — لو فاضي، الحجز بيتسجل في النظام من غير إيميل.</p>'
     + '<div class="adm-fields">'
     + '<label>اسم الفندق<input data-venue="name" value="' + esc(val('name', VENUE.name)) + '"></label>'
     + '<label>الاسم بالإنجليزي<input data-venue="en" value="' + esc(val('en', 'Best Dreams Hotel')) + '"></label>'
     + '<label>السطر الصغير فوق الاسم<input data-venue="kicker" value="' + esc(val('kicker', 'الدقي · الجيزة · مصر')) + '"></label>'
     + '<label>رقم التليفون<input data-venue="tel" value="' + esc(val('tel', VENUE.tel)) + '"></label>'
     + '<label>رقم واتساب الحجوزات (دولي من غير +)<input data-venue="wa" dir="ltr" value="' + esc(val('wa', VENUE.wa)) + '"></label>'
-    + '<label class="adm-wide">الجملة التعريفية تحت الاسم<input data-venue="lead" value="' + esc(val('lead', leadNow)) + '"></label>'
+    + '<label class="adm-wide">إيميل الحجوزات (كل حجز بيتبعت عليه)<input data-venue="email" type="email" dir="ltr" value="' + esc(val('email','')) + '"></label>'
+     + '<label class="adm-wide">الجملة التعريفية تحت الاسم<input data-venue="lead" value="' + esc(val('lead', leadNow)) + '"></label>'
     + '</div>';
   $$('#pane-hotel [data-venue]').forEach(function(inp){
     inp.addEventListener('change', function(){
-      CFG.venue[this.getAttribute('data-venue')] = this.value;
+      var kk = this.getAttribute('data-venue');
+      CFG.venue[kk] = this.value;
+      if(kk === 'email'){ HOTEL_EMAIL = ('' + this.value).trim(); refreshMailNote(); }
       saveMsg('فيه تغييرات لسه محصلتش. دوس حفظ.');
     });
   });
@@ -1242,7 +1252,7 @@ function renderHotelPane(){
 function renderBookings(rows){
   var box = $('#pane-book');
   if(!rows || !rows.length){
-    box.innerHTML = '<div class="adm-h">الحجوزات</div><p class="adm-note">مفيش حجوزات على الفندق ده لسه. أي حجز يجي من الصفحة بيظهر هنا، وبيوصل على الإيميل وعلى واتساب.</p>';
+    box.innerHTML = '<div class="adm-h">الحجوزات</div><p class="adm-note">مفيش حجوزات على الفندق ده لسه. أي حجز يجي من الصفحة بيظهر هنا، وبيتبعت على إيميل الحجوزات اللي في بيانات الفندق.</p>';
     return;
   }
   box.innerHTML = '<div class="adm-h">الحجوزات (' + rows.length + ')</div>'
